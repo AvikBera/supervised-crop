@@ -1,70 +1,65 @@
-# 🌾 Crop Recommendation System
+# 🌾 Crop Yield Prediction Using Machine Learning
 
-A machine learning-based system that recommends the most suitable crop based on soil nutrients and environmental conditions.
+A machine learning-based regression system that predicts crop yield from agricultural and environmental data, built to support informed crop production planning and resource management.
 
 ## 📋 Overview
 
-This project implements multiple supervised machine learning algorithms to predict the optimal crop for given soil parameters. The system helps farmers make data-driven decisions about which crop to plant based on their soil conditions.
+This project uses **Random Forest Regression** to estimate crop yield from relevant agricultural, environmental, and production-related features. The workflow covers data preprocessing, exploratory data analysis, feature selection, model training, and evaluation using standard regression metrics.
 
 ### Key Features
-- ✅ Predicts 22 different crops
-- ✅ Takes 7 soil & environmental parameters
-- ✅ Multiple ML algorithms implemented
-- ✅ High accuracy (up to 99.3%)
-- ✅ Easy-to-use recommendation function
+- ✅ Predicts crop yield as a continuous value (regression, not classification)
+- ✅ Single, focused algorithm: Random Forest Regressor (`n_estimators=200`)
+- ✅ Full pipeline: cleaning, EDA, feature analysis, training, evaluation
+- ✅ Evaluated with MAE, MSE, RMSE, and R²
 
 ## 📊 Dataset
 
 ### Source
-[Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset)
+[Crop Yield Dataset — Mendeley Data](https://data.mendeley.com/datasets/ncw2vbcgnk/2/files/ba60b476-72a4-4042-b7a8-520c0ae719ca)
 
 ### Dataset Statistics
-- **Total Samples:** 2,200
-- **Features:** 7 numerical features
-- **Target Classes:** 22 crops
-- **Train-Test Split:** 80-20 (1,760 train, 440 test)
+- **Total Samples:** 19,689 rows (0 missing values, 0 duplicates)
+- **Total Columns:** 10 (9 input columns + 1 target column `Yield`)
+- **Features Used for Training:** 8 (`Production` is excluded to prevent target leakage)
+- **Train–Test Split:** 80% Training (15,751 samples) / 20% Testing (3,938 samples) (`random_state=42`)
 
 ### Features Description
 
-| Feature | Description | Range |
-|---------|-------------|-------|
-| N | Nitrogen level in soil | 0 - 140 |
-| P | Phosphorus level in soil | 0 - 145 |
-| K | Potassium level in soil | 0 - 205 |
-| temperature | Temperature in Celsius | 8.83°C - 43.68°C |
-| humidity | Relative humidity | 14.26% - 99.98% |
-| ph | Soil pH value | 3.50 - 9.94 |
-| rainfall | Rainfall in mm | 20.21mm - 298.56mm |
+| Feature | Description | Range / Type |
+|---------|-------------|--------------|
+| `Crop` | Name of the crop cultivated | Categorical — 55 unique classes (Label Encoded) |
+| `Crop_Year` | Year of cultivation | Integer (`1997` – `2020`) |
+| `Season` | Cropping season (Autumn, Kharif, Rabi, Summer, Whole Year, Winter) | Categorical — 6 unique classes (Label Encoded) |
+| `State` | Indian state where the crop is grown | Categorical — 30 unique classes (Label Encoded) |
+| `Area` | Cultivated land area | Float (`0.5` – `50,808,100.0`) |
+| `Production` | Total crop production *(excluded from model training to prevent target leakage)* | Integer (`0` – `6,326,000,000`) |
+| `Annual_Rainfall` | Annual rainfall received | Float (`301.3` – `6,552.7`) |
+| `Fertilizer` | Total fertilizer used | Float (`54.17` – `4,835,406,877.0`) |
+| `Pesticide` | Total pesticide used | Float (`0.09` – `15,750,511.0`) |
+| **`Yield`** | **Target variable — crop yield** | **Float (`0.0` – `21,105.0`)** |
 
+## 🤖 Algorithm Used
 
-## 🤖 Algorithms Implemented
+| Algorithm | Description | Scaling Required |
+|-----------|-------------|-------------------|
+| **Random Forest Regression** | Ensemble of 200 decision trees averaged to predict a continuous yield value | ❌ No |
 
-| Algorithm | Description | Accuracy | Scaling Required |
-|-----------|-------------|----------|------------------|
-| **Random Forest** | Ensemble of decision trees | 99.3% | ❌ No |
-| **Decision Tree** | Tree-based classifier | 98.9% | ❌ No |
-| **SVM (RBF)** | Support Vector Machine | 98.6% | ✅ Yes |
-| **KNN** | K-Nearest Neighbors | 97.7% | ✅ Yes |
-
-### Why These Algorithms?
-
-| Algorithm | Why Suitable |
-|-----------|--------------|
-| **Random Forest** | Handles non-linear relationships, robust to outliers, provides feature importance |
-| **Decision Tree** | Highly interpretable, can extract IF-THEN rules for farmers |
-| **SVM** | Effective in high dimensions, kernel trick handles non-linear crop boundaries |
-| **KNN** | Intuitive for agriculture (similar soil → similar crops) |
+### Why Random Forest?
+Handles non-linear relationships between environmental/agricultural factors and yield, is robust to outliers and missing data, and provides feature importance scores to identify which factors matter most for yield estimation.
 
 ## 📈 Performance Metrics
 
-### Model Comparison
+| Metric | Value |
+|--------|-------|
+| MAE    | 10.0152 |
+| MSE    | 16590.0561 |
+| RMSE   | 128.8024 |
+| R²     | 0.9793 |
 
-| Model | Accuracy | Precision | Recall | F1-Score |
-|-------|----------|-----------|--------|----------|
-| **Random Forest** | 99.3% | 0.993 | 0.993 | 0.993 |
-| **Decision Tree** | 98.9% | 0.989 | 0.989 | 0.989 |
-| **SVM** | 98.6% | 0.986 | 0.986 | 0.986 |
-| **KNN** | 97.7% | 0.977 | 0.977 | 0.977 |
+## 👥 Team
+- Danish Sharma — 2026010027
+- Avik Bera — 2026010021
+- Subgroup: 1MCA1
 
-
-
+## 🎯 Project Objective
+To build and evaluate a Random Forest Regression model for predicting crop yield from the dataset above, and to identify the factors most relevant to yield estimation.
